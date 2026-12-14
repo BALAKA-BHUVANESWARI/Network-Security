@@ -29,6 +29,10 @@ from urllib.parse import urlparse
 import mlflow.sklearn
 
 import dagshub
+from dotenv import load_dotenv
+
+# Credentials come from the .env file (never hard-code tokens)
+load_dotenv()
 
 dagshub.init(repo_owner='BALAKA-BHUVANESWARI', repo_name='Network-Security', mlflow=True)
 
@@ -37,7 +41,7 @@ mlflow.set_experiment("network-security-experiment")
 
 os.environ["MLFLOW_TRACKING_URI"]="https://dagshub.com/BALAKA-BHUVANESWARI/Network-Security.mlflow"
 os.environ["MLFLOW_TRACKING_USERNAME"]="BALAKA-BHUVANESWARI"
-os.environ["MLFLOW_TRACKING_PASSWORD"]="587c533a0ca2f84abf8a7b8f50520fd7bb619b08" 
+# MLFLOW_TRACKING_PASSWORD (your DagsHub token) is read from the .env file
 
 
 class ModelTrainer:
