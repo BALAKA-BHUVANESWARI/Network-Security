@@ -2,7 +2,12 @@
 from pymongo.mongo_client import MongoClient
 from pymongo.server_api import ServerApi
 
-uri = "mongodb+srv://BALAKABHUVANESWARI:<@password>@cluster0.ni3cozn.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0"
+import os
+from dotenv import load_dotenv
+
+# Connection string is read from the .env file (never hard-code passwords)
+load_dotenv()
+uri = os.getenv("MONGODB_URL_KEY")
 
 # Create a new client and connect to the server
 client = MongoClient(uri, server_api=ServerApi('1'))
